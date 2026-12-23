@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>馬耀賢｜全端軟體工程師</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #1e3a8a;
+      --blue: #0284c7;
+      --pale-blue: #eff6ff;
+      --ink: #1f2937;
+      --muted: #526174;
+      --line: #dbe5f1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #e9eef5;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      margin: 12mm auto;
+      padding: 14mm 16mm;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 5px 24px rgba(15, 35, 65, .14);
+    }
+
+    .page::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 2mm;
+      background: linear-gradient(180deg, var(--navy), var(--blue));
+      content: "";
+    }
+
+    h1, h2, h3, p, ul {
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8mm;
+      padding-bottom: 4mm;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: 25pt;
+      line-height: 1.1;
+      letter-spacing: .04em;
+    }
+
+    .title {
+      margin-top: 1.5mm;
+      color: #334155;
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    .contact {
+      display: grid;
+      gap: 1mm;
+      min-width: 65mm;
+      color: var(--muted);
+      font-size: 8.3pt;
+      text-align: right;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .section {
+      margin: 0 0 17px;
+    }
+
+    .section:first-of-type {
+      margin-top: 17px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      margin-bottom: 2mm;
+      color: var(--navy);
+      font-size: 12pt;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .section-heading::before {
+      width: 1.2mm;
+      height: 4mm;
+      border-radius: 1mm;
+      background: var(--blue);
+      content: "";
+    }
+
+    .summary {
+      text-align: justify;
+    }
+
+    .summary strong {
+      color: var(--navy);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm 3mm;
+    }
+
+    .skill-group {
+      min-width: 0;
+      padding: 2.5mm;
+      border: 1px solid #dceafe;
+      border-radius: 2mm;
+      background: #f8fbff;
+      break-inside: avoid;
+    }
+
+    .skill-title {
+      margin-bottom: 1mm;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 0 .6mm .7mm 0;
+      padding: .35mm 1.4mm;
+      border-radius: 1.5mm;
+      background: var(--pale-blue);
+      color: #1e40af;
+      font-size: 8pt;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .role-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 3mm;
+      margin-bottom: 2mm;
+      color: #334155;
+      font-size: 9pt;
+    }
+
+    .role-line strong {
+      color: var(--navy);
+      font-size: 10pt;
+    }
+
+    .category {
+      margin: 0 0 2.5mm;
+      padding: 1.5mm 2mm;
+      border-left: 1mm solid var(--blue);
+      border-radius: 0 1.5mm 1.5mm 0;
+      background: var(--pale-blue);
+      color: var(--navy);
+      font-size: 9pt;
+      font-weight: 800;
+    }
+
+    .experience-list {
+      display: grid;
+      gap: 4px;
+    }
+
+    .experience-item {
+      break-inside: avoid;
+    }
+
+    .experience-item h3 {
+      color: #172554;
+      font-size: 9.5pt;
+      line-height: 1.3;
+    }
+
+    .details {
+      padding: 0 0 0 4mm;
+      list-style: disc;
+      line-height: 1.38;
+    }
+
+    .details li {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    .details strong,
+    .education-item strong {
+      color: #263d70;
+    }
+
+    .education-list {
+      display: grid;
+      gap: 4px;
+    }
+
+    .education-item {
+      break-inside: avoid;
+    }
+
+    .education-item p + p {
+      margin-top: 1mm;
+      padding-left: 2mm;
+      color: var(--muted);
+    }
+
+    .page-number {
+      position: absolute;
+      right: 16mm;
+      bottom: 8mm;
+      color: #94a3b8;
+      font-size: 8pt;
+      letter-spacing: .12em;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      html, body {
+        width: 210mm;
+        margin: 0;
+        background: #fff;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 14mm 16mm;
+        overflow: hidden;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page">
+      <header class="header">
+        <div>
+          <h1>馬耀賢</h1>
+          <p class="title">全端軟體工程師（智慧製造／AI Agent 系統整合）</p>
+        </div>
+        <div class="contact">
+          <span>Email：<a href="mailto:polo19961202@gmail.com">polo19961202@gmail.com</a></span>
+          <span>Phone：<a href="tel:+886938438901">+886-938-438-901</a></span>
+          <span>Portfolio：<a href="https://eddiexian.github.io/profile/resume.html">https://eddiexian.github.io/profile/resume.html</a></span>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-heading">Summary 個人摘要</h2>
+        <p class="summary">國立台南大學資訊工程碩士（發表國際 SCI 期刊 Sensors），具備 4 年以上一線面板大廠（友達光電）智慧製造系統整合、全端開發與 AI 工程化落地經驗。核心優勢在於<strong>「具備高度系統邊界敏感度，善於在嚴格的企業資安、硬體算力限制與舊系統包袱下，透過靈活的架構設計突破技術瓶頸」</strong>。技術棧涵蓋 Vue3 + Flask、Python、C# 與 Oracle / SQL Server，近期成功於企業內部平台與 CPU-Only 本地環境雙軌落地 AI Agent 與 Local LLM 方案，並結合 GitHub Copilot 聚焦上層系統設計與跨部門流程整併。</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Tech Stack 核心技術棧</h2>
+        <div class="skills">
+          <div class="skill-group">
+            <p class="skill-title">Frontend 前端開發</p>
+            <span class="tag">Vue.js (Vue 3)</span><span class="tag">JavaScript (ES6+)</span><span class="tag">HTML5 / CSS3</span><span class="tag">Element-Plus</span><span class="tag">ECharts</span><span class="tag">CSR</span>
+          </div>
+          <div class="skill-group">
+            <p class="skill-title">Backend &amp; AI Engineering 後端與 AI 工程</p>
+            <span class="tag">Python / Flask</span><span class="tag">C# / ASP.NET</span><span class="tag">RESTful API / SSE</span><span class="tag">MCP Server</span><span class="tag">SKILL / Agent Flow</span><span class="tag">Local LLM (CPU-Only)</span><span class="tag">Prompt &amp; Prefix Cache</span>
+          </div>
+          <div class="skill-group">
+            <p class="skill-title">Database &amp; Caching 資料庫與快取</p>
+            <span class="tag">Oracle</span><span class="tag">MS SQL Server</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Schema Design</span><span class="tag">SQL Tuning &amp; Indexing</span>
+          </div>
+          <div class="skill-group">
+            <p class="skill-title">Productivity &amp; Operations 開發效率與維運</p>
+            <span class="tag">GitHub Copilot (Vibe Coding)</span><span class="tag">Python Centralized Scheduler</span><span class="tag">ETL Pipeline</span><span class="tag">Log &amp; Alerting</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Work Experience 工作經歷</h2>
+        <div class="role-line">
+          <strong>全端軟體工程師（智慧製造／AI Agent 系統整合） — 友達光電（AUO）</strong>
+          <span>2021 - 至今（4 年以上）</span>
+        </div>
+        <h3 class="category">分類標籤 A：【近兩年核心突破】受限環境下的 AI Agent 與 Local LLM 工程化</h3>
+        <div class="experience-list">
+          <article class="experience-item">
+            <h3>1. 企業內部 AI Agent 平台導入與 Daily Report 流程自動化</h3>
+            <ul class="details">
+              <li><strong>痛點與行動：</strong>針對生產站點 Owner 每日早會前需手動彙整昨日機況與異常紀錄（單站點日均 50–100 筆），基於企業內部 AI Agent 平台設計對話式 Agent Flow，串接舊系統數據並以結構化 Prompt 引導 LLM 進行語意摘要與分類。</li>
+              <li><strong>成果：</strong>導入至 <strong>5–6 個生產站點 Owner</strong> 日常使用，支援透過對話一鍵生成文字與 HTML 格式每日晨報，顯著降低晨會準備負擔與疏漏風險。</li>
+            </ul>
+          </article>
+          <article class="experience-item">
+            <h3>2. 多路由 MCP Server 設計、Token 壓縮、分頁迭代與運算卸載</h3>
+            <ul class="details">
+              <li><strong>路由隔離（Route Isolation）：</strong>依不同業務情境拆分獨立 MCP Route，避免單次推論載入過多工具定義導致 Context 膨脹，提升工具選用準確率。</li>
+              <li><strong>資料格式壓縮（Token Optimization）：</strong>捨棄 Key 值高度重複的傳統 JSON，改以類似 Excel Tab 分隔格式（TSV）回傳查詢結果，大幅降低單次傳輸與 LLM 推論之 Token 耗用。</li>
+              <li><strong>狀態驅動分頁迭代（Pagination Loop）：</strong>突破單次 MCP Data 返回上限，設計分頁狀態欄位（當前／總頁碼），引導 Agent 自主多輪呼叫完整取回資料。</li>
+              <li><strong>受控運算卸載（Controlled Python Runner）：</strong>因應平台無沙盒（No-Sandbox）資安限制，於 MCP 端封裝受控 Python Runner 並透過 SKILL Prompt 引導 Agent 呼叫執行數據統計，兼顧資安合規與 100% 計算精準度。</li>
+            </ul>
+          </article>
+          <article class="experience-item">
+            <h3>3. CPU-Only 本地端小模型（Local LLM）部署與 Prompt Cache 效能優化</h3>
+            <ul class="details">
+              <li><strong>突破硬體與整合限制：</strong>為無縫接入現有報表系統，於僅具 <strong>CPU-Only（無 GPU）</strong> 之本地伺服器部署小參數模型（SLM），針對其 Context 與能力邊界設計結構精簡的明確 Prompt。</li>
+              <li><strong>Prefix Cache 重用加速：</strong>針對「多站點生產目標達標／未達標 Note 條列統整」及「測試判片異常人員資料彙整」，設計統一固定前綴 Prompt 模板並採批次集中執行，高度命中 <strong>Prompt Cache（KV Cache）</strong>，大幅縮短推論延遲並維持良好 UX。</li>
+            </ul>
+          </article>
+          <article class="experience-item">
+            <h3>4. AI Vibe Coding 開發模式導入與系統設計聚焦</h3>
+            <ul class="details">
+              <li><strong>行動與成果：</strong>於日常研發深度應用 <strong>GitHub Copilot</strong> 加速底層實作與重構，並主動向其他單位與同事分享實戰心得；將研發重心聚焦於系統邊界評估、架構設計與跨部門流程整併。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <span class="page-number">01 / 02</span>
+    </section>
+
+    <section class="page">
+      <section class="section">
+        <h2 class="section-heading">Work Experience 工作經歷（續）</h2>
+        <div class="role-line">
+          <strong>全端軟體工程師（智慧製造／AI Agent 系統整合） — 友達光電（AUO）</strong>
+          <span>2021 - 至今（4 年以上）</span>
+        </div>
+        <h3 class="category">分類標籤 B：【系統現代化重構】集中化排程、資料庫調校與流程自動化</h3>
+        <div class="experience-list">
+          <article class="experience-item">
+            <h3>1. 集中化排程與系統可觀測性建置（Centralized Python Scheduler）</h3>
+            <ul class="details">
+              <li><strong>痛點與行動：</strong>以 Python 開發跨平台集中式排程器，統一納管早期分散於多台 Windows Server 之 ETL 排程，整合完整 Log 追蹤、即時告警（Mail / Line / Telegram）與網頁監控管理介面。</li>
+              <li><strong>成果：</strong>系統故障排查時間（MTTR）由平均 <strong>40 分鐘大幅縮短至 5 分鐘</strong>，顯著提升維運透明度與穩定度。</li>
+            </ul>
+          </article>
+          <article class="experience-item">
+            <h3>2. 舊系統現代化重構與頁面精簡優化（Legacy System Refactoring）</h3>
+            <ul class="details">
+              <li><strong>痛點與行動：</strong>盤點舊有緊耦合 ASPX 系統使用率並下線冗餘頁面；針對高頻核心頁面保留原有邏輯，以 <strong>Vue3 + Flask（CSR）</strong> 進行前後端分離重構並導入 ECharts 動態圖表。</li>
+              <li><strong>成果：</strong>高頻頁面平均響應時間由 <strong>1.8 秒降至 0.5 秒</strong>，同步精簡系統維護範圍並提升操作體驗。</li>
+            </ul>
+          </article>
+          <article class="experience-item">
+            <h3>3. 資料庫結構正規化與查詢效能調校（Database Schema &amp; SQL Tuning）</h3>
+            <ul class="details">
+              <li><strong>痛點與行動：</strong>針對早期遺留資料表設計雜亂（如單欄位塞入複合字串）與缺乏索引問題，依現行高頻查詢條件為老舊資料表補建 Index 與優化 SQL Query（善用 JOIN 與聚合查詢）；並在開立新資料表時落實正規化與索引規劃。</li>
+              <li><strong>成果：</strong>有效改善核心查詢之資料庫延遲與 I/O 負載，建立更易維護的資料結構。</li>
+            </ul>
+          </article>
+          <article class="experience-item">
+            <h3>4. 複雜系統操作 API 封裝與辦公流程自動化（API Wrapper &amp; SSE）</h3>
+            <ul class="details">
+              <li><strong>痛點與行動：</strong>將繁瑣內部系統操作與報表流程解析並封裝為標準化後端 API 供一鍵呼叫，取代易受畫面變動影響的 UI 模擬 RPA；並結合 <strong>EventStream（SSE）</strong> 與 Heartbeat 機制即時回報長 I/O 任務狀態及多渠道自動發報。</li>
+              <li><strong>成果：</strong>將原本每日耗時 3 小時之例行作業縮短至 <strong>30 分鐘</strong>內完成，人為操作錯誤率由 <strong>5% 降至 0.5%</strong>。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">Education 學歷與學術發表</h2>
+        <div class="education-list">
+          <div class="education-item">
+            <p><strong>資訊工程碩士 — 國立台南大學</strong>（2019 - 2021）</p>
+            <p>研究領域：深度學習與醫療影像 AI 處理（影像特徵擷取與轉換演算法，論文題目：<em>Stain Style Transfer for Histological Images Using S3CGAN</em>）。</p>
+            <p>學術發表：研究成果發表於國際期刊 <strong>Sensors（SCI 收錄）</strong>，2022 年卷 22(3)，文章編號 1044，DOI: <a href="https://doi.org/10.3390/s22031044">https://doi.org/10.3390/s22031044</a></p>
+          </div>
+          <div class="education-item">
+            <p><strong>資訊工程學士 — 國立台南大學</strong>（2015 - 2019）</p>
+            <p>曾任資訊服務志工社團副社長至偏鄉小學推廣程式教育；畢業專題以機器學習 AI 影像分類為主題。</p>
+          </div>
+        </div>
+      </section>
+      <span class="page-number">02 / 02</span>
+    </section>
+  </main>
+</body>
+</html>
