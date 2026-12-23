@@ -1,0 +1,79 @@
+馬耀賢
+
+全端軟體工程師（智慧製造／AI Agent 系統整合）
+• Email: polo19961202@gmail.com
+• Phone: +886-938-438-901
+
+Summary（個人摘要）
+
+國立台南大學資訊工程碩士（發表國際 SCI 期刊 Sensors），具備 4 年以上一線面板大廠（友達光電）智慧製造系統整合、全端開發與企業級 AI 落地實戰經驗。
+核心優勢在於**「具備高度系統邊界敏感度，善於在嚴格的企業資安、硬體算力限制與舊系統包袱下，透過靈活的架構設計突破技術瓶頸，確保任務穩定落地」**。技術棧涵蓋 Vue3 + Flask、Python、C# 與 Oracle / SQL Server 資料庫設計與調校。早期主導舊系統高頻頁面現代化重構、集中式 Python 排程可觀測性建置，並將複雜內部操作封裝為自動化 API；近兩年更同步在「企業內部 AI 平台」與「CPU-Only 本地端環境」雙軌突破限制——一方面設計多路由 MCP Server、TSV 精簡格式、狀態分頁迭代與受控 Python Runner，落地多站點每日晨報自動化；另一方面在無 GPU 算力限制下導入小參數 Local LLM，透過統一精細化 Prompt 觸發 Prefix Cache 重用與批次集中運算，無縫整合至現有報表系統，並結合 GitHub Copilot（AI Vibe Coding）將研發重心聚焦於系統架構與業務流程整併。
+
+Tech Stack（核心技術棧）
+
+• Frontend: Vue.js (Vue 3), JavaScript (ES6+), HTML5, CSS3, Element-Plus, ECharts, CSR (Client-Side Rendering)
+• Backend & AI Engineering: Python, Flask, C#, ASP.NET, RESTful API, Server-Sent Events (SSE / EventStream), MCP Server (Model Context Protocol), SKILL Development, Local LLM / SLM Deployment (CPU-Only), Prompt Engineering & Prefix Caching
+• Database & Caching: Oracle, MS SQL Server, MongoDB, Redis, Schema Design, SQL Performance Tuning & Indexing, ETL
+• Productivity & Operations: GitHub Copilot (AI Vibe Coding), Cross-platform Python Scheduler, Centralized Logging & Alerting
+
+Experience（工作經歷）
+
+
+全端軟體工程師（智慧製造／AI Agent 系統整合） - 友達光電（AUO）
+
+2021 - 至今（4 年以上）
+
+【近兩年核心突破：受限環境下的 AI Agent 與 Local LLM 工程化】
+
+1. 企業內部 AI Agent 平台導入與 Daily Report 流程自動化（Agent Flow & LLM Summarization）
+	• 痛點：生產站點 Owner 每日早會前需手動從舊有系統撈取並彙整前一日機況與生產異常紀錄（單站點每日約 50–100 筆資料），人工整理耗時且易有遺漏。
+	• 行動：基於企業內部 AI Agent 平台設計對話式自動化 Agent Flow，自動串接昨日舊系統機況與生產問題數據，結合結構化 Prompt 引導 LLM 進行語意摘要與分類歸納。
+	• 成果：成功導入至 5–6 個生產站點 Owner 日常使用，支援一鍵透過對話生成文字與 HTML 格式之每日晨報，顯著降低現場 Owner 晨會準備負擔。
+2. 多路由 MCP Server 設計、Token 壓縮、分頁迭代與運算卸載（Problem Solving under Platform Constraints）
+	• 痛點與限制：內部 AI 平台基於資安合規不開放動態程式碼沙盒（No-Sandbox），且受限於單次 MCP Data 返回上限、傳統 JSON 格式 Token 消耗過高，以及工具過多易導致 Context 過載等問題。
+	• 突破策略：
+		• 路由隔離（Route Isolation）：依不同業務應用情境與查詢案例拆分獨立 MCP Route，避免單次推論載入過多工具定義導致 Context 膨脹，提升 Agent 工具選用準確率。
+		• 資料格式壓縮（Token Optimization）：捨棄 Key 值高度重複的傳統 JSON，改以類似 Excel Tab 分隔格式（TSV）回傳查詢結果，大幅降低單次傳輸與 LLM 推論之 Token 耗用。
+		• 狀態驅動分頁迭代（State-driven Pagination Loop）：突破單次 MCP Data 返回上限，於回傳結構設計分頁狀態欄位（當前頁碼、總頁碼），引導 Agent 自主判斷並透過多輪呼叫完整取回資料。
+		• 受控運算卸載（Controlled Python Runner）：因應平台無沙盒之資安限制，於 MCP 端封裝受控之 Python Runner 工具，並透過 SKILL Prompt 引導 Agent 在面臨數據統計需求時主動呼叫執行，在完全合規的前提下杜絕 LLM 算數幻覺。
+3. CPU-Only 本地端小模型（Local LLM）部署與 Prompt Cache 效能優化（Edge AI & Latency Optimization）
+	• 痛點與限制：為直接無縫接入現有報表系統（免受外部平台介面限制），需於本地端部署 LLM；但面臨伺服器僅具備 CPU-Only（無 GPU） 之硬體算力限制，且小參數量模型存在 Context 容量較小、推論能力受限與首字回應時間（TTFT）易影響使用者體驗等挑戰。
+	• 突破策略：
+		• 小模型選型與精細化 Prompt 設計：選用適合 CPU 推論之輕量化小參數模型（SLM），針對其能力邊界設計結構精簡、指令明確的 Prompt，避免 Context 過載並確保輸出穩定度。
+		• 統一 Prompt 模板觸發 Prefix Cache 重用：針對「多站點生產目標達標／未達標現場 Note 條列式統整」及「測試判片異常人員資料彙整」等高頻任務，設計統一的固定前綴 Prompt 模板並採用批次集中執行（Batch Processing），讓多站點多次請求能高度命中模型的 Prompt Cache（KV Cache），大幅縮短 CPU 環境下的推論等待時間，兼顧現有報表系統整合度與良好 UX 體驗。
+4. AI Vibe Coding 開發模式導入與系統設計聚焦（GitHub Copilot & System Design）
+	• 行動：於個人日常研發流程深度應用 GitHub Copilot 等 AI Vibe Coding 工具加速底層程式實作與重構，並主動向其他單位與同事分享實戰心得與應用模式。
+	• 成果：將研發產能重心轉移至上層系統邊界評估、架構設計與跨部門業務流程整併，大幅提升功能交付速度與維護品質。
+
+【系統現代化重構、集中化排程與流程自動化】
+
+5. 集中化排程與系統可觀測性建置（Centralized Python Scheduler & Observability）
+	• 痛點：早期多項 ETL 與資料處理程式分散於各台伺服器並仰賴 Windows 工作排程管理，缺乏統一 Log 追蹤，異常時需逐台排查，平均耗時約 40 分鐘。
+	• 行動：以 Python 開發跨平台集中式排程器（Scheduler），整合完整執行 Log 追蹤、即時異常告警（Mail / Line / Telegram）與網頁化監控管理介面。
+	• 成果：將分散於多機之排程任務全面納管，系統故障排查時間（MTTR）由平均 40 分鐘大幅縮短至 5 分鐘，大幅提升維運透明度與穩定度。
+6. 舊系統現代化重構與頁面精簡優化（Legacy System Refactoring & UI/UX）
+	• 痛點：舊有系統採用 ASPX/ASP 前後端緊耦合架構，頁面載入慢（約 1.8 秒）且累積大量低使用率功能，維護成本高。
+	• 行動：盤點各頁面實際使用率，下線使用率極低的冗餘頁面；針對高頻核心頁面保留原有業務邏輯，以 Vue3 + Flask 進行前後端分離（CSR）重構並導入 ECharts 視覺化圖表。
+	• 成果：高頻頁面平均響應時間由 1.8 秒降至 0.5 秒，同步精簡系統維護範圍並大幅提升使用者操作體驗。
+7. 資料庫結構正規化與查詢效能調校（Database Schema & SQL Performance Tuning）
+	• 痛點：早期遺留資料表設計雜亂（如單一欄位塞入複合字串需靠程式切分）且缺乏索引（Index），隨資料量日積月累導致查詢效能嚴重低落。
+	• 行動：針對既有的老舊資料表，依據現行高頻查詢條件補建適當之 Index 與優化 SQL Query（善用 JOIN 與聚合查詢）；並在開立新資料表時落實正規化與索引規劃，避免重蹈覆轍。
+	• 成果：有效改善核心查詢之資料庫延遲與 I/O 負載，並建立更易維護的資料結構。
+8. 複雜系統操作 API 封裝與辦公流程自動化（API Wrapper & Workflow Automation）
+	• 痛點：部分內部系統操作步驟繁瑣、報表依賴人工匯出轉檔，每日耗費約 3 小時且人工錯誤率約 5%；舊有瀏覽器 UI 模擬 RPA 亦容易因畫面變動而失效。
+	• 行動：將複雜的內部系統操作與報表流程解析並封裝為標準化後端 API，供使用者一鍵自動化呼叫；並結合 EventStream（SSE）與 Heartbeat 機制即時回報長 I/O 任務進度與多渠道自動發報。
+	• 成果：大幅簡化使用者操作流程，將原本耗時 3 小時之例行作業縮短至 30 分鐘內完成，人為操作錯誤率由 5% 降至 0.5%。
+
+Key Projects（代表性專案一覽）
+
+• 多站點 Daily Report AI Agent 與多路由 MCP 平台：整合舊系統機況／異常數據，透過 Route Isolation、TSV 格式壓縮、Pagination 分頁迴圈與受控 Python Runner，協助 5–6 個生產站點 Owner 自動生成每日文字／HTML 晨報。
+• CPU-Only Local LLM 報表整合與 Prompt Cache 加速方案：於無 GPU 伺服器部署小參數模型，透過統一 Prompt 模板觸發 Prefix Cache 重用與批次集中運算，實現多站點生產目標 Note 條列統整與測試判片異常人員資料彙整。
+• Python 集中式排程監控系統 & 舊系統 Vue3/Flask 現代化重構：統一納管跨伺服器 Windows 排程並建置即時 Log 追蹤與告警（MTTR 降 87%）；下線低頻舊頁面並重構高頻模組（響應時間 1.8s 降至 0.5s）。
+
+Education（學歷）
+
+• 資訊工程碩士 - 國立台南大學（2019 - 2021）
+	• 研究領域：深度學習與醫療影像 AI 處理（影像特徵擷取與轉換）。
+	• 學術發表：研究成果發表於國際期刊 Sensors（SCI 收錄），2022 年卷 22(3)，文章編號 1044，DOI: 10.3390/s22031044。
+• 資訊工程學士 - 國立台南大學（2015 - 2019）
+	• 曾任資訊服務志工社團副社長至偏鄉小學推廣程式教育；畢業專題以機器學習 AI 影像分類為主題。
